@@ -189,11 +189,11 @@ REALITY: obligation-tiers finding P1 build/test/redaction/deploy findings are re
 
 **OUTSIDE COVERAGE:** Codex was unavailable. Native Copilot/SDK in-host reviews completed for CEO, DX, and Eng. No cross-model confirmed consensus.
 
-**VERDICT:** IMPLEMENTATION STARTED for Release 1 foundation. Text editing remains gated by DT-05, secure redaction by DT-12 evidence, and server work by demand/lifecycle/provider gates.
+**VERDICT:** DT-05 records a NO-GO for in-place text editing. Release 1 text editing remains out of scope for overlay-only fallback; secure redaction remains gated by DT-12 evidence, and server work remains gated by demand/lifecycle/provider gates.
 
 **UNRESOLVED DECISIONS:**
 - Exact POC fixture, threshold, reference hardware, named approver, and budget values remain owner decisions.
-- The exact Release 1 tool subset and DT-05 text fallback disposition remain pending after the gate recommendation.
+- The exact Release 1 tool subset remains pending. DT-05 resolves text editing as NO-GO for in-place editing and explicitly excludes overlay-only text editing from Release 1.
 - Demand evidence method and numeric acceptance thresholds remain pending.
 - Server retention, deletion, temp age, backup, residency, consent, logging, and recovery values remain pending.
 - Auth/payment providers, target markets, quotas, storage limits, and pricing remain pending.

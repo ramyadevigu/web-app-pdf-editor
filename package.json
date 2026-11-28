@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run --passWithNoTests",
+    "qa:release1": "node scripts/qa/release1-qa.mjs",
     "poc:text-editing": "node scripts/poc/server.mjs"
   },
   "dependencies": {

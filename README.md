@@ -16,6 +16,17 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Release 1 QA
+
+Run the frozen-fixture, export, privacy, and server-route checks with:
+
+```bash
+npm run qa:release1
+```
+
+The report is written under `.gstack/qa-reports/` and may record a scoped launch
+disposition until the Edge, Firefox, and Safari browser matrix is completed.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

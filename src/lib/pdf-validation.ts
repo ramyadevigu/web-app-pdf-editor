@@ -4,6 +4,9 @@ export type PdfValidationErrorCode =
   | "EMPTY_FILE"
   | "FILE_TOO_LARGE"
   | "INVALID_SIGNATURE"
+  | "INVALID_EXTENSION"
+  | "INVALID_MIME_TYPE"
+  | "INCOMPLETE_READ"
   | "READ_FAILED";
 
 export class PdfValidationError extends Error {
@@ -14,6 +17,36 @@ export class PdfValidationError extends Error {
     super(message);
     this.name = "PdfValidationError";
   }
+}
+
+export type PdfLoadError = {
+  code?: string;
+  name?: string;
+  message?: string;
+};
+
+export function getPdfLoadErrorMessage(error: unknown): string {
+  const pdfError = error as PdfLoadError;
+  if (
+    pdfError.name === "PasswordException" ||
+    pdfError.code === "PASSWORD" ||
+    pdfError.code === "NeedPassword"
+  ) {
+    return "Encrypted PDFs are not supported in this foundation.";
+  }
+
+  if (
+    pdfError.name === "InvalidPDFException" ||
+    pdfError.name === "MissingPDFException"
+  ) {
+    return "The PDF is corrupt or could not be parsed.";
+  }
+
+  if (error instanceof Error && error.message === "The PDF contains no pages.") {
+    return error.message;
+  }
+
+  return "The PDF is invalid or could not be opened.";
 }
 
 export function validatePdfSignature(bytes: Uint8Array, size: number): void {
@@ -35,4 +68,38 @@ export function validatePdfSignature(bytes: Uint8Array, size: number): void {
       "This file does not contain a valid PDF signature.",
     );
   }
+}
+
+export function validatePdfUpload(
+  fileName: string,
+  mimeType: string,
+  bytes: Uint8Array,
+  size: number,
+): void {
+  if (!fileName.toLowerCase().endsWith(".pdf")) {
+    throw new PdfValidationError(
+      "INVALID_EXTENSION",
+      "Choose a file with a .pdf extension.",
+    );
+  }
+
+  if (
+    mimeType &&
+    mimeType !== "application/pdf" &&
+    mimeType !== "application/octet-stream"
+  ) {
+    throw new PdfValidationError(
+      "INVALID_MIME_TYPE",
+      "The selected file has a PDF extension but an unsupported MIME type.",
+    );
+  }
+
+  if (bytes.byteLength !== size) {
+    throw new PdfValidationError(
+      "INCOMPLETE_READ",
+      "The file could not be read completely. Try choosing it again.",
+    );
+  }
+
+  validatePdfSignature(bytes, size);
 }
